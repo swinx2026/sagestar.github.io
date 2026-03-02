@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagestar-设计师导航网站</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 视频背景 -->
+    <div id="background-video"></div>
+    <div id="background-layer-2"></div>
+    <!-- 雪花容器 -->
+    <div id="snow-container"></div>
+    
+    <div class="container">
+        <header>
+            <div id="time-display" style="text-align: center; margin-bottom: 20px;">
+                <img src="pic/logo.png" alt="Sagestar" style="max-width: 300px; height: auto; margin-bottom: 10px;">
+                <div id="date-info" style="font-size: 14px; color: rgba(255,255,255,0.9); margin-top: 5px;"></div>
+            </div>
+            <div class="search-box">
+                <select id="searchEngineSelect" class="search-engine">
+                    <option value="baidu">百度</option>
+                    <option value="360">360</option>
+                    <option value="taobao">淘宝</option>
+                    <option value="jd">京东</option>
+                    <option value="weixin">微信</option>
+                    <option value="weibo">微博</option>
+                    <option value="zhihu">知乎</option>
+                    <option value="douban">豆瓣</option>
+                    <option value="xiachufang">下厨房</option>
+                    <option value="kuaidi100">快递100</option>
+                </select>
+                <input type="text" id="mainSearchInput" class="search-input" placeholder="搜索...">
+                <button id="mainSearchBtn" class="search-btn">搜索</button>
+            </div>
+            
+            <!-- 热门搜索 -->
+            <div class="hot-searches" style="margin-top: 10px; text-align: center; color: white; font-size: 14px;">
+                <span style="margin-right: 10px;"><img src="pic/fire.png" alt="热门" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 5px;">热门常用：</span>
+                <a href="https://mp.weixin.qq.com/s?__biz=Mzg3NTU2NTMwNw==&mid=2247526073&idx=1&sn=5dcdfea6a4074cb90cf0b0bcd5fc3007&chksm=cf3dbf2df84a363bee06a7670a28661e33e1f563a119f55f98bf2f3aa63097d8abb97ab1956c&scene=178&cur_album_id=3854794802835308550#rd" target="_blank" style="margin: 0 8px; color: white; text-decoration: none;">软件下载</a>
+                <a href="https://www.psdashi.com/" target="_blank" style="margin: 0 8px; color: white; text-decoration: none;">PS下载</a>
+                <a href="https://www.likefont.com/" target="_blank" style="margin: 0 8px; color: white; text-decoration: none;">字体识别1</a>
+                <a href="https://font.chinaz.com/zhaozi/" target="_blank" style="margin: 0 8px; color: white; text-decoration: none;">字体识别2</a>
+                <a href="https://font.chinaz.com/ai/" target="_blank" style="margin: 0 8px; color: white; text-decoration: none;">AI识字</a>
+                <a href="https://ps.gaoding.com/" target="_blank" style="margin: 0 8px; color: white; text-decoration: none;">PS网页版</a>
+        
+            </div>
+        </header>
+        
+        <main>
+            <!-- 设计素材分类 -->
+            <section class="category" id="design-materials">
+                <div class="category-content">
+                    <h2 class="category-title">设计素材</h2>
+                    <div class="site-list">
+                        <a href="https://huaban.com" class="site-card" target="_blank">
+                            <div class="site-icon bg-pink"><img src="pic/1.jpg" alt="花瓣网" class="site-icon-img">花</div>
+                            <div class="site-name">花瓣网</div>
+                        </a>
+                        <a href="https://www.zcool.com.cn" class="site-card" target="_blank">
+                            <div class="site-icon bg-purple"><img src="pic/2.jpg" alt="站酷网" class="site-icon-img">酷</div>
+                            <div class="site-name">站酷网</div>
+                        </a>
+                        <a href="https://www.58pic.com" class="site-card" target="_blank">
+                            <div class="site-icon bg-blue"><img src="pic/3.jpg" alt="千图网" class="site-icon-img">千</div>
+                            <div class="site-name">千图网</div>
+                        </a>
+                        <a href="https://izihun.com/shangyongziti/" class="site-card" target="_blank">
+                            <div class="site-icon bg-orange"><img src="pic/4.jpg" alt="识字网" class="site-icon-img">识</div>
+                            <div class="site-name">字魂网</div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+<!-- 灵丹妙药游戏模态框 -->
+<div id="pill-game-modal" class="modal">
+    <div class="modal-content">
+        <span id="close-pill-game" class="close">&times;</span>
+        <h3>灵丹妙药</h3>
+        <div class="pill-game-container">
+            <div class="game-header">
+                <div class="game-timer">时间: <span id="game-timer">30</span>秒</div>
+                <div class="game-score">积分: <span id="game-score">0</span></div>
+            </div>
+            <div class="game-main">
+                <div class="ingredient-area">
+                    <div class="ingredient-display" id="ingredient-display">
+                        <img src="pic/X5.png" alt="草药" id="current-ingredient" style="width: 120px; height: 120px;">
+                    </div>
+                    <button id="collect-button" class="collect-button">采集药材</button>
+                </div>
+                <div class="ingredients-list">
+                    <h4>已采集药材:</h4>
+                    <div id="collected-ingredients">无</div>
+                </div>
+            </div>
+            <div class="game-actions">
+                <button id="make-pill-button" class="make-pill-button">炼制丹药</button>
+                <button id="restart-button" class="restart-button">重新开始</button>
+            </div>
+            <div id="game-result" class="game-result"></div>
+        </div>
+    </div>
+</div>
+            
+            <!-- AI设计分类 -->
+            <section class="category" id="ai-design">
+                <div class="category-content">
+                    <h2 class="category-title">AI设计</h2>
+                    <div class="site-list">
+                        <a href="https://www.doubao.com" class="site-card" target="_blank">
+                            <div class="site-icon bg-green"><img src="pic/5.jpg" alt="豆包" class="site-icon-img">豆</div>
+                            <div class="site-name">豆包</div>
+                        </a>
+                        <a href="https://jimeng.jianying.com/" class="site-card" target="_blank">
+                            <div class="site-icon bg-blue"><img src="pic/6.jpg" alt="即梦AI" class="site-icon-img">即</div>
+                            <div class="site-name">即梦AI</div>
+                        </a>
+                        <a href="https://www.deepseek.com" class="site-card" target="_blank">
+                            <div class="site-icon bg-emerald"><img src="pic/7.jpg" alt="DeepSeek" class="site-icon-img">深</div>
+                            <div class="site-name">DeepSeek</div>
+                        </a>
+                        <a href="https://www.trae.cn/" class="site-card" target="_blank">
+                            <div class="site-icon bg-indigo"><img src="pic/8.jpg" alt="ChatGPT" class="site-icon-img">智</div>
+                            <div class="site-name">TREA</div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 电商网站分类 -->
+            <section class="category" id="e-commerce">
+                <div class="category-content">
+                    <h2 class="category-title">电商网站</h2>
+                    <div class="site-list">
+                        <a href="https://www.taobao.com" class="site-card" target="_blank">
+                            <div class="site-icon bg-orange"><img src="pic/9.jpg" alt="淘宝" class="site-icon-img">淘</div>
+                            <div class="site-name">淘宝</div>
+                        </a>
+                        <a href="https://www.tmall.com" class="site-card" target="_blank">
+                            <div class="site-icon bg-red"><img src="pic/10.jpg" alt="天猫" class="site-icon-img">天</div>
+                            <div class="site-name">天猫</div>
+                        </a>
+                        <a href="https://www.jd.com" class="site-card" target="_blank">
+                            <div class="site-icon bg-blue"><img src="pic/11.jpg" alt="京东" class="site-icon-img">京</div>
+                            <div class="site-name">京东</div>
+                        </a>
+                        <a href="https://pinduoduo.com" class="site-card" target="_blank">
+                            <div class="site-icon bg-yellow"><img src="pic/12.jpg" alt="拼多多" class="site-icon-img">拼</div>
+                            <div class="site-name">拼多多</div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 常用网站分类 -->
+            <section class="category" id="common-sites">
+                <div class="category-content">
+                    <h2 class="category-title">常用网站</h2>
+                    <div class="site-list">
+                        <a href="https://hao.360.cn" class="site-card" target="_blank">
+                            <div class="site-icon bg-red"><img src="pic/13.jpg" alt="360导航" class="site-icon-img">360</div>
+                            <div class="site-name">360导航</div>
+                        </a>
+                        <a href="https://github.com/" class="site-card" target="_blank">
+                            <div class="site-icon bg-red"><img src="pic/17.jpg" alt="抖音" class="site-icon-img">抖</div>
+                            <div class="site-name">Github</div>
+                        </a>
+                        <a href="https://www.amap.com/" class="site-card" target="_blank">
+                            <div class="site-icon bg-blue"><img src="pic/15.jpg" alt="百度" class="site-icon-img">百</div>
+                            <div class="site-name">高德地图</div>
+                        </a>
+                        <a href="https://www.gds.org.cn/" class="site-card" target="_blank">
+                            <div class="site-icon bg-green"><img src="pic/16.jpg" alt="商品条形码" class="site-icon-img">码</div>
+                            <div class="site-name">商品条形码</div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    
+    <!-- 小程序链接横栏 -->
+     <section class="mini-programs">
+        
+         <h3 class="mini-programs-title">设计<br>百宝箱</h3>
+         <div class="mini-programs-list">
+              <a href="#" class="mini-program-card" id="treasure-hunt-card" target="_blank">
+                 <div class="mini-program-icon"><img src="pic/X2.png" alt="设计网站大全"></div>
+                 <div class="mini-program-name">设计网站</div>
+             </a>
+            <a href="https://mp.weixin.qq.com/s?__biz=Mzg3NTU2NTMwNw==&mid=2247526073&idx=1&sn=5dcdfea6a4074cb90cf0b0bcd5fc3007&chksm=cf3dbf2df84a363bee06a7670a28661e33e1f563a119f55f98bf2f3aa63097d8abb97ab1956c&scene=178&cur_album_id=3854794802835308550#rd" class="mini-program-card" target="_blank">
+                 <div class="mini-program-icon"><img src="pic/X1.png" alt="软件大全"></div>
+                 <div class="mini-program-name">软件大全</div>
+             </a>
+             <a href="#" class="mini-program-card" id="font-recognition-card">
+                 <div class="mini-program-icon"><img src="pic/X5.png" alt="字体识别"></div>
+                 <div class="mini-program-name">字体识别</div>
+             </a>
+               <a href="https://www.psdashi.com/" class="mini-program-card" target="_blank">
+                 <div class="mini-program-icon"><img src="pic/X4.png" alt="PS下载"></div>
+                 <div class="mini-program-name">PS下载</div>
+             </a>
+   <a href="https://ps.gaoding.com/" class="mini-program-card" target="_blank">
+                 <div class="mini-program-icon"><img src="pic/X3.png" alt="PS下载"></div>
+                 <div class="mini-program-name">PS在线</div>
+             </a>
+           
+             
+          
+         </div>
+     </section>
+<section class="copyright-section">
+    <div class="copyright">Copyright © 2026 Swin.X 版本3.2</div>
+</section>
+<script src="treasure_hunt.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.initTreasureHunt) {
+                window.initTreasureHunt();
+            }
+        });
+    </script>
+    
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为字体识别卡片添加点击事件
+            const fontRecognitionCard = document.getElementById('font-recognition-card');
+            if (fontRecognitionCard) {
+                fontRecognitionCard.addEventListener('click', function(e) {
+                    e.preventDefault(); // 阻止默认链接行为
+                    document.getElementById('font-recognition-modal').style.display = 'block';
+                });
+            }
+            
+            // 关闭字体识别弹窗
+            const closeFontRecognitionBtn = document.getElementById('close-font-recognition');
+            if (closeFontRecognitionBtn) {
+                closeFontRecognitionBtn.addEventListener('click', function() {
+                    document.getElementById('font-recognition-modal').style.display = 'none';
+                });
+            }
+            
+            // 点击模态框外部关闭
+            window.addEventListener('click', function(e) {
+                const fontModal = document.getElementById('font-recognition-modal');
+                if (fontModal && e.target === fontModal) {
+                    fontModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+    
+    <script>
+        // 时间显示功能
+        function updateTime() {
+            const now = new Date();
+            
+            // 更新日期信息（包含时间）
+            updateDateInfo(now);
+        }
+        
+        // 获取农历日期
+        function getLunarDate(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            
+            // 农历月份和日期
+            const lunarMonths = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月'];
+            const lunarDays = ['初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十', '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
+            
+            // 2026年农历数据
+            // 农历初一对应的公历日期
+            const lunarFirstDays = [
+                { solarMonth: 2, solarDay: 17 }, // 正月初一
+                { solarMonth: 3, solarDay: 18 }, // 二月初一
+                { solarMonth: 4, solarDay: 17 }, // 三月初一
+                { solarMonth: 5, solarDay: 16 }, // 四月初一
+                { solarMonth: 6, solarDay: 15 }, // 五月初一
+                { solarMonth: 7, solarDay: 14 }, // 六月初一
+                { solarMonth: 8, solarDay: 13 }, // 七月初一
+                { solarMonth: 9, solarDay: 11 }, // 八月初一
+                { solarMonth: 10, solarDay: 11 }, // 九月初一
+                { solarMonth: 11, solarDay: 9 }, // 十月初一
+                { solarMonth: 12, solarDay: 9 }, // 冬月初一
+                { solarMonth: 1, solarDay: 19 }  // 腊月初一（2027年）
+            ];
+            
+            // 计算当前农历月份和日期
+            let lunarMonth = 0;
+            let lunarDay = 0;
+            
+            // 查找当前月份
+            // 只匹配当前年份的农历月份，避免匹配到下一年的腊月
+            for (let i = 0; i < lunarFirstDays.length - 1; i++) { // 排除最后一个（下一年的腊月）
+                const firstDay = lunarFirstDays[i];
+                if ((month > firstDay.solarMonth) || (month === firstDay.solarMonth && day >= firstDay.solarDay)) {
+                    lunarMonth = i;
+                    // 计算农历日期
+                    if (month === firstDay.solarMonth) {
+                        lunarDay = day - firstDay.solarDay;
+                    } else if (month > firstDay.solarMonth) {
+                        // 跨月份的情况
+                        // 计算当前月份与初一月份之间的天数差
+                        // 2月的天数
+                        let daysInFebruary = 28;
+                        if ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) {
+                            daysInFebruary = 29;
+                        }
+                        
+                        // 计算从初一到月底的天数
+                        let daysFromFirstDayToEndOfMonth = 0;
+                        if (firstDay.solarMonth === 2) {
+                            daysFromFirstDayToEndOfMonth = daysInFebruary - firstDay.solarDay;
+                        } else if ([4, 6, 9, 11].includes(firstDay.solarMonth)) {
+                            daysFromFirstDayToEndOfMonth = 30 - firstDay.solarDay;
+                        } else {
+                            daysFromFirstDayToEndOfMonth = 31 - firstDay.solarDay;
+                        }
+                        
+                        // 加上当前月份的天数
+                        lunarDay = daysFromFirstDayToEndOfMonth + day;
+                    }
+                }
+            }
+            
+            // 确保日期在有效范围内
+            lunarDay = Math.max(0, Math.min(lunarDay, lunarDays.length - 1));
+            
+            // 农历年
+            const lunarYear = "丙午年";
+            const lunarAnimal = "马";
+            
+            return `${lunarYear}${lunarAnimal} | ${lunarMonths[lunarMonth]}${lunarDays[lunarDay]}`;
+        }
+        
+        // 更新日期信息
+        function updateDateInfo(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
+            const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            const weekDay = weekDays[date.getDay()];
+            
+            const time = `${hours}:${minutes}:${seconds}`;
+            const solarDate = `${year}-${month}-${day} ${weekDay}`;
+            const lunarDate = getLunarDate(date);
+            
+            document.getElementById('date-info').textContent = `${solarDate} | ${lunarDate} | ${time}`;
+        }
+        
+        // 初始化时间显示
+        function initTimeDisplay() {
+            updateTime();
+            setInterval(updateTime, 1000);
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', initTimeDisplay);
+    </script>
+    
+    <!-- 字体识别弹窗 -->
+    <div id="font-recognition-modal" class="modal" style="display: none; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(5px); overflow: hidden !important;">
+        <div class="modal-content" style="width: 400px; height: auto; max-width: 90%; max-height: 80vh; margin: 10% auto; border-radius: 10px; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.3); animation: modalAppear 0.3s ease-out; overflow: hidden !important; padding: 0; position: relative;">
+            <div class="modal-header" style="padding: 15px 20px; background-color: #1a1a2e; color: white; border-top-left-radius: 10px; border-top-right-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; font-size: 18px; color: white;">选择字体识别工具</h3>
+                <span class="close-btn" id="close-font-recognition" style="font-size: 24px; color: white; cursor: pointer;">&times;</span>
+            </div>
+            <div class="modal-body" style="padding: 20px;">
+                <div class="font-tool-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <a href="https://www.likefont.com/" target="_blank" class="font-tool-item" data-tool="1">
+                        <div style="font-weight: 600; margin-bottom: 5px;">识字网</div>
+                        <div style="font-size: 14px; color: #666;">https://www.likefont.com/</div>
+                    </a>
+                    <a href="https://font.chinaz.com/zhaozi/" target="_blank" class="font-tool-item" data-tool="2">
+                        <div style="font-weight: 600; margin-bottom: 5px;">站长识字</div>
+                        <div style="font-size: 14px; color: #666;">https://font.chinaz.com/zhaozi/</div>
+                    </a>
+                    <a href="https://font.chinaz.com/ai/" target="_blank" class="font-tool-item" data-tool="3">
+                        <div style="font-weight: 600; margin-bottom: 5px;">AI识字</div>
+                        <div style="font-size: 14px; color: #666;">https://font.chinaz.com/ai/</div>
+                    </a>
+                </div>
+                <style>
+                    .font-tool-item {
+                        display: block;
+                        padding: 12px 20px;
+                        background-color: #f8f9fa;
+                        border: 1px solid #dee2e6;
+                        border-radius: 8px;
+                        text-decoration: none;
+                        color: #333;
+                        transition: all 0.3s ease;
+                    }
+                    .font-tool-item:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                    }
+                    .font-tool-item[data-tool="1"]:hover {
+                        background-color: #e3f2fd !important;
+                        border-color: #bbdefb !important;
+                    }
+                    .font-tool-item[data-tool="2"]:hover {
+                        background-color: #e8f5e8 !important;
+                        border-color: #c8e6c9 !important;
+                    }
+                    .font-tool-item[data-tool="3"]:hover {
+                        background-color: #f3e5f5 !important;
+                        border-color: #e1bee7 !important;
+                    }
+                </style>
+            </div>
+        </div>
+    </div>
+    
+    </body>
+</html>
